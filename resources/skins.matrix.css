@@ -313,6 +313,32 @@ body::before {
 	animation: mx-blink 1.1s steps(1) infinite;
 }
 
+/* Autocomplétion MediaWiki (jquery.suggestions) */
+.suggestions .suggestions-results,
+.suggestions .suggestions-special {
+	background: var(--mx-bg-2) !important;
+	border-color: var(--mx-green-line-strong) !important;
+}
+
+.suggestions .suggestions-result,
+.suggestions .suggestions-special .special-query {
+	color: var(--mx-text) !important;
+}
+
+.suggestions .suggestions-special .special-label {
+	color: var(--mx-text-dim) !important;
+}
+
+.suggestions .suggestions-result-current {
+	background: linear-gradient(var(--mx-green-soft), var(--mx-green-soft)), var(--mx-bg-2) !important;
+	color: var(--mx-text-bright) !important;
+}
+
+.suggestions .suggestions-result .highlight,
+.suggestions .suggestions-result-current .special-query {
+	color: var(--mx-green) !important;
+}
+
 .matrix-search {
 	flex: 1 1 22rem;
 	min-width: 12rem;
