@@ -1681,6 +1681,109 @@ body::before {
 	color: var(--mx-text) !important;
 }
 
+/* --------------------------------------------------------------------------
+   Notifications (mw-notification-area) et confirmations post-édition
+   -------------------------------------------------------------------------- */
+
+.mw-notification-area {
+	z-index: 9999 !important;
+}
+
+.mw-notification,
+.mw-notification-area .mw-notification {
+	background: var(--mx-panel-strong) !important;
+	background-color: var(--mx-panel-strong) !important;
+	border: 1px solid var(--mx-green-line-strong) !important;
+	border-left: 3px solid var(--mx-green) !important;
+	border-radius: 2px !important;
+	color: var(--mx-text) !important;
+	font-family: var(--mx-font) !important;
+	box-shadow: 0 0 18px rgba(0, 255, 65, 0.22), 0 8px 28px rgba(0, 0, 0, 0.7) !important;
+	text-shadow: 0 0 6px rgba(0, 255, 65, 0.25);
+}
+
+.mw-notification *,
+.mw-notification-area .mw-notification * {
+	background-color: transparent !important;
+	color: inherit !important;
+	font-family: inherit !important;
+}
+
+.mw-notification .mw-notification-text,
+.mw-notification .mw-notification-content,
+.mw-notification .mw-notification-title {
+	color: var(--mx-text-bright) !important;
+}
+
+.mw-notification a,
+.mw-notification-area a {
+	color: var(--mx-cyan) !important;
+}
+
+.mw-notification a:hover,
+.mw-notification-area a:hover {
+	color: var(--mx-green) !important;
+	text-shadow: var(--mx-glow);
+}
+
+/* Bouton de fermeture */
+.mw-notification .mw-notification-close,
+.mw-notification .oo-ui-icon-close,
+.mw-notification .mw-notification-icon {
+	color: var(--mx-green) !important;
+	opacity: 0.85;
+	filter: drop-shadow(0 0 4px rgba(0, 255, 65, 0.6));
+}
+
+.mw-notification .mw-notification-close:hover {
+	opacity: 1;
+}
+
+/* Variantes de type : on garde le vert sauf pour erreur / avertissement */
+.mw-notification.mw-notification-type-error,
+.mw-notification-type-error {
+	border-left-color: var(--mx-magenta) !important;
+	box-shadow: 0 0 18px rgba(255, 42, 109, 0.25), 0 8px 28px rgba(0, 0, 0, 0.7) !important;
+}
+
+.mw-notification.mw-notification-type-warning,
+.mw-notification-type-warning {
+	border-left-color: var(--mx-amber) !important;
+	box-shadow: 0 0 18px rgba(255, 180, 0, 0.25), 0 8px 28px rgba(0, 0, 0, 0.7) !important;
+}
+
+.mw-notification.mw-notification-type-success,
+.mw-notification-type-success {
+	border-left-color: var(--mx-green) !important;
+}
+
+/* Confirmation de publication (post-edit) */
+.postedit-container,
+.postedit {
+	background: var(--mx-panel-strong) !important;
+	background-color: var(--mx-panel-strong) !important;
+	border: 1px solid var(--mx-green-line-strong) !important;
+	border-left: 3px solid var(--mx-green) !important;
+	border-radius: 2px !important;
+	color: var(--mx-text) !important;
+	font-family: var(--mx-font) !important;
+	box-shadow: 0 0 18px rgba(0, 255, 65, 0.22), 0 8px 28px rgba(0, 0, 0, 0.7) !important;
+}
+
+.postedit-container *,
+.postedit * {
+	background-color: transparent !important;
+	color: inherit !important;
+}
+
+.postedit a {
+	color: var(--mx-cyan) !important;
+}
+
+.postedit a:hover {
+	color: var(--mx-green) !important;
+}
+
 /* Barre d'outils OOUI (WikiEditor) */
 .oo-ui-toolbar,
 .oo-ui-toolbar-bar {
