@@ -101,6 +101,50 @@ Si les messages du skin n'apparaissent pas immédiatement :
 php maintenance/run.php rebuildLocalisationCache
 ```
 
+## Tester le skin en local
+
+Un environnement jetable (MediaWiki 1.46 + MariaDB) se trouve dans `dev/`.
+Le skin y est monté directement depuis le dépôt : aucune copie n'est
+nécessaire.
+
+```sh
+make up
+make install
+```
+
+`make up` affiche l'URL à ouvrir : le port est tiré au hasard parmi les
+ports libres au premier lancement, puis mémorisé dans `dev/.port` pour rester
+stable (le supprimer pour en changer). Matrix est déjà le thème par défaut.
+Aucun compte n'est créé par l'installation, utilisez `Special:CreateAccount`
+(ou `maintenance/run.php createAndPromote`) si vous avez besoin de vous
+connecter.
+
+Le `Makefile` fonctionne avec **docker** (y compris via colima) et
+**apple container** ; il choisit le premier disponible et se force avec
+`ENGINE` :
+
+```sh
+make ENGINE=container up
+make ENGINE=docker up
+PORT=8090 make up   # forcer un port
+```
+
+- `make down` arrête et supprime les conteneurs ; `make reset` supprime aussi
+  la base de données.
+- `make shell` ouvre un shell dans le conteneur wiki, `make logs` suit ses
+  journaux ; `make help` liste les cibles.
+- `dev/LocalSettings.php` : configuration du wiki de test, montée en lecture
+  seule dans le conteneur.
+- `dev/compose.yaml` : services `wiki` et `db`, utilisés par le backend
+  docker.
+- Avec docker, les téléversements et la base vivent dans les volumes
+  `images` et `db`. Avec apple container, seule la base est persistée (volume
+  `matrix-dev-db`) et les téléversements disparaissent avec le conteneur.
+
+Les fichiers `resources/` et `templates/` sont servis depuis le dépôt ; après
+une modification, rechargez la page et, si le changement n'apparaît pas,
+purgez le cache de la page (`?action=purge`).
+
 ## Personnalisation
 
 ### Messages
@@ -145,6 +189,7 @@ Les réglages principaux sont dans `resources/skins.matrix.js` :
 
 ```text
 Matrix/
+├── dev/                   Wiki de test local (compose + LocalSettings)
 ├── i18n/                  Messages en, fr et qqq
 ├── resources/
 │   ├── fonts/             WOFF2 et licences OFL
@@ -156,6 +201,7 @@ Matrix/
 ├── templates/             Templates Mustache
 ├── CHANGELOG.md
 ├── LICENSE
+├── Makefile               Wiki de test local (docker ou apple container)
 ├── README.md
 └── skin.json
 ```

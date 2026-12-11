@@ -1,0 +1,39 @@
+# Wiki de test jetable pour le skin Matrix.
+# Voir la section « Tester le skin en local » du README.
+#
+# Utilisé par le backend docker du Makefile racine (`make up`, `make install`).
+services:
+  wiki:
+    image: mediawiki:1.46
+    ports:
+      - "${PORT:-8080}:80"
+    environment:
+      # $wgServer suit le port publié (voir dev/LocalSettings.php).
+      MW_SERVER: "http://localhost:${PORT:-8080}"
+    volumes:
+      # Le dépôt est monté tel quel : skins/Matrix = racine de ce dépôt.
+      - ../:/var/www/html/skins/Matrix:ro
+      - ./LocalSettings.php:/var/www/html/LocalSettings.php:ro
+      - images:/var/www/html/images
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: matrix_wiki
+      MARIADB_USER: matrix
+      MARIADB_PASSWORD: matrix
+      MARIADB_ROOT_PASSWORD: matrix-root
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - db:/var/lib/mysql
+
+volumes:
+  db:
+  images:
