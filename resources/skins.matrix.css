@@ -1106,15 +1106,36 @@ body::before {
 /* Liste des modifications récentes : les lignes sont des tables, sans fond
    par défaut. Un liseré discret suffit à les séparer. */
 #content .mw-changeslist,
-#content .mw-changeslist-legend,
 #content .mw-enhanced-rc-nested {
 	background: rgba(0, 10, 4, 0.72) !important;
 	color: var(--mx-text) !important;
 	border: 1px solid var(--mx-green-line) !important;
 }
 
-#content .mw-changeslist-legend * {
+#content .mw-changeslist-legend {
+	background: var(--mx-panel-strong) !important;
 	color: var(--mx-text) !important;
+	border: 1px solid var(--mx-green-line) !important;
+}
+
+#content .mw-changeslist-legend > summary,
+#content .mw-changeslist-legend > dl,
+#content .mw-changeslist-legend > dl > :is(dt, dd) {
+	background: transparent !important;
+	color: inherit !important;
+}
+
+#content .mw-changeslist-legend > summary,
+#content .mw-changeslist-legend > dl > dt {
+	color: var(--mx-green) !important;
+}
+
+#content .mw-changeslist-legend > summary {
+	cursor: pointer;
+}
+
+#content .mw-changeslist-legend > summary:hover {
+	background: var(--mx-green-soft) !important;
 }
 
 #content .mw_metadata,
@@ -2641,7 +2662,27 @@ body,
 	border-color: var(--mx-green-line) !important;
 }
 
-.mw-rcfilters-ui-filterTagMultiselectWidget-wrapper,
+#content .mw-rcfilters-ui-filterTagMultiselectWidget-wrapper {
+	background: var(--mx-panel-strong) !important;
+	color: var(--mx-text) !important;
+	border-color: var(--mx-green-line) !important;
+}
+
+#content .mw-rcfilters-ui-filterTagMultiselectWidget-wrapper :is(
+	.mw-rcfilters-ui-filterTagMultiselectWidget-wrapper-top,
+	.mw-rcfilters-ui-table,
+	.mw-rcfilters-ui-row,
+	.mw-rcfilters-ui-cell,
+	.oo-ui-tagMultiselectWidget-group
+) {
+	background: transparent !important;
+	border-color: var(--mx-green-line) !important;
+}
+
+#content .mw-rcfilters-ui-filterTagMultiselectWidget-wrapper .oo-ui-iconElement-icon {
+	filter: brightness(0) invert(1);
+}
+
 .mw-rcfilters-ui-table,
 .mw-rcfilters-ui-row {
 	background: rgba(0, 10, 4, 0.72) !important;
@@ -2654,7 +2695,7 @@ body,
 	font-size: 0.9rem !important;
 }
 
-.mw-rcfilters-ui-tagItemWidget,
+#content .mw-rcfilters-ui-tagItemWidget,
 .oo-ui-tagItemWidget {
 	background: rgba(0, 255, 65, 0.08) !important;
 	color: var(--mx-text-bright) !important;
