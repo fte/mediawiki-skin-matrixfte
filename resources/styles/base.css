@@ -1,0 +1,166 @@
+/* ==========================================================================
+   MATRIX — skin cyberpunk pour MediaWiki
+   --------------------------------------------------------------------------
+   Inspiré de l'esthétique du film Matrix : pluie numérique, néons verts,
+   terminal CRT, police cyber. Le fond animé est dessiné en JS sur un canvas
+   fixe ; le contenu est posé sur des panneaux translucides.
+   ========================================================================== */
+
+:root {
+	--mx-bg: #010401;
+	--mx-bg-2: #000a03;
+	--mx-green: #00ff41;
+	--mx-green-dim: #00b32c;
+	--mx-green-soft: rgba(0, 255, 65, 0.12);
+	--mx-green-line: rgba(0, 255, 65, 0.32);
+	--mx-green-line-strong: rgba(0, 255, 65, 0.66);
+	--mx-cyan: #00e5ff;
+	--mx-magenta: #ff2a6d;
+	--mx-amber: #ffb400;
+	--mx-text: #c9ffd6;
+	--mx-text-dim: #7fbf8a;
+	--mx-text-bright: #eaffef;
+	--mx-panel: rgba(0, 12, 4, 0.78);
+	--mx-panel-strong: rgba(0, 8, 3, 0.94);
+	--mx-panel-soft: rgba(0, 20, 8, 0.5);
+	--mx-glow: 0 0 6px rgba(0, 255, 65, 0.5), 0 0 18px rgba(0, 255, 65, 0.18);
+	--mx-glow-strong: 0 0 8px rgba(0, 255, 65, 0.82), 0 0 28px rgba(0, 255, 65, 0.35);
+	--mx-font: 'Share Tech Mono', 'Courier New', Courier, monospace;
+	--mx-display: 'Orbitron', 'Arial Black', 'Helvetica Neue', sans-serif;
+	--mx-header-h: 5.5rem;
+	--mx-max: 1500px;
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+
+html {
+	background: var(--mx-bg);
+	color-scheme: dark;
+	scrollbar-color: var(--mx-green-dim) #000;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	background: transparent;
+	color: var(--mx-text);
+	font-family: var(--mx-font);
+	font-size: 16px;
+	line-height: 1.7;
+	letter-spacing: 0.01em;
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+.screen-reader-text,
+.mw-screen-reader-text {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	overflow: hidden !important;
+	clip: rect(0, 0, 0, 0) !important;
+	clip-path: inset(50%) !important;
+	white-space: nowrap !important;
+	border: 0 !important;
+	padding: 0 !important;
+	margin: -1px !important;
+}
+
+.visualClear {
+	clear: both;
+}
+
+::selection {
+	background: var(--mx-green);
+	color: #001b06;
+	text-shadow: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+	outline: 2px solid var(--mx-cyan);
+	outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+	width: 10px;
+	height: 10px;
+}
+
+::-webkit-scrollbar-track {
+	background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+	background: linear-gradient(180deg, var(--mx-green-dim), #005c16);
+	border: 1px solid #000;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: var(--mx-green);
+}
+
+/* --------------------------------------------------------------------------
+   Pluie numérique + overlays CRT
+   -------------------------------------------------------------------------- */
+
+#matrix-rain {
+	position: fixed;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+	background:
+		radial-gradient(circle at 50% 0%, rgba(0, 255, 65, 0.07), transparent 55%),
+		#000;
+}
+
+#matrix-canvas {
+	display: block;
+	width: 100%;
+	height: 100%;
+	opacity: 0.58;
+}
+
+#matrix-rain::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background: radial-gradient(ellipse at center, transparent 32%, rgba(0, 0, 0, 0.5) 76%, #000 100%);
+}
+
+#matrix-rain::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: -35vh;
+	height: 35vh;
+	pointer-events: none;
+	background: linear-gradient(180deg, transparent, rgba(0, 255, 65, 0.09), transparent);
+	animation: mx-scan 9s linear infinite;
+}
+
+body::before {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: 3;
+	pointer-events: none;
+	background: repeating-linear-gradient(
+		0deg,
+		rgba(0, 255, 65, 0.035) 0,
+		rgba(0, 255, 65, 0.035) 1px,
+		transparent 1px,
+		transparent 4px
+	);
+	opacity: 0.55;
+	mix-blend-mode: screen;
+}

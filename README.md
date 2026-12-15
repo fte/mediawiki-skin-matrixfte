@@ -195,7 +195,16 @@ Matrix/
 │   ├── fonts/             WOFF2 et licences OFL
 │   ├── favicon.svg
 │   ├── fonts.css
-│   ├── skins.matrix.css
+│   ├── styles/            Feuilles CSS structurées par domaine
+│   │   ├── base.css
+│   │   ├── layout.css
+│   │   ├── sidebar-tools.css
+│   │   ├── content.css
+│   │   ├── readability.css
+│   │   ├── footer.css
+│   │   ├── responsive.css
+│   │   ├── motion-print.css
+│   │   └── nonexistent.css
 │   └── skins.matrix.js
 ├── screenshots/           Captures de démonstration
 ├── templates/             Templates Mustache

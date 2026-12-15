@@ -73,7 +73,15 @@
 			},
 			"styles": [
 				"resources/fonts.css",
-				"resources/skins.matrix.css"
+				"resources/styles/base.css",
+				"resources/styles/layout.css",
+				"resources/styles/sidebar-tools.css",
+				"resources/styles/content.css",
+				"resources/styles/readability.css",
+				"resources/styles/footer.css",
+				"resources/styles/responsive.css",
+				"resources/styles/motion-print.css",
+				"resources/styles/nonexistent.css"
 			]
 		},
 		"skins.matrix": {

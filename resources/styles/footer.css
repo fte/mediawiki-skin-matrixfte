@@ -1,0 +1,80 @@
+/* --------------------------------------------------------------------------
+   Pied de page
+   -------------------------------------------------------------------------- */
+
+#footer {
+	grid-area: footer;
+	margin-top: 0.5rem;
+	padding: 1rem 1.25rem;
+	border: 1px solid var(--mx-green-line);
+	background: rgba(0, 8, 3, 0.72);
+	color: var(--mx-text-dim);
+	font-size: 0.8rem;
+	backdrop-filter: blur(8px);
+}
+
+.matrix-footer-inner {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem 2rem;
+	justify-content: space-between;
+}
+
+.matrix-footer-rows {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem 2rem;
+}
+
+#footer-info,
+#footer-places,
+#footer-icons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem 1rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+#footer-info li,
+#footer-places li,
+#footer-icons li {
+	margin: 0;
+}
+
+#footer-info a,
+#footer-places a,
+#footer-icons a {
+	color: var(--mx-green);
+	text-decoration: none;
+}
+
+#footer-info a:hover,
+#footer-info a:focus,
+#footer-places a:hover,
+#footer-places a:focus,
+#footer-icons a:hover,
+#footer-icons a:focus {
+	background: var(--mx-green);
+	color: #001b06;
+}
+
+#footer-icons img {
+	max-height: 31px;
+	width: auto;
+	opacity: 0.75;
+	filter: grayscale(1) brightness(1.6);
+}
+
+.matrix-footer-quote {
+	margin-top: 0.75rem;
+	padding-top: 0.65rem;
+	border-top: 1px dashed var(--mx-green-line);
+	color: var(--mx-green);
+	font-family: var(--mx-display);
+	font-size: 0.65rem;
+	letter-spacing: 0.25em;	text-align: center;
+	text-transform: uppercase;
+	text-shadow: var(--mx-glow);
+}

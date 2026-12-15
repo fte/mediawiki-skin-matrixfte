@@ -1,0 +1,240 @@
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+	#mw-wrapper {
+		grid-template-columns: minmax(190px, 240px) minmax(0, 1fr);
+		gap: 0.9rem;
+	}
+
+	.matrix-clock {
+		display: none;
+	}
+}
+
+@media (max-width: 900px) {
+	#mw-wrapper {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas:
+			'header'
+			'sidebar'
+			'main'
+			'footer';
+		gap: 0.75rem;
+		width: calc(100% - 1rem);
+		padding-top: 0.5rem;
+	}
+
+	#mw-header {
+		position: static;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		padding: 0.75rem;
+	}
+
+	.matrix-brand {
+		flex: 1 1 100%;
+		min-width: 0;
+		max-width: 100%;
+	}
+
+	.matrix-search {
+		flex: 1 1 100%;
+		order: 3;
+	}
+
+	.matrix-header-right {
+		order: 2;
+		margin-left: auto;
+		max-width: 100%;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+	}
+
+	#mw-navigation {
+		position: static;
+		max-height: none;
+		overflow: visible;
+		padding: 0.75rem;
+	}
+
+	.matrix-sidebar-label {
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
+		padding: 0.45rem 0.55rem;
+		border: 1px solid var(--mx-green-line);
+		background: rgba(0, 18, 7, 0.7);
+		color: var(--mx-green);
+		font-family: var(--mx-display);
+		font-size: 0.7rem;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		cursor: pointer;
+	}
+
+	.matrix-sidebar-content {
+		display: none;
+	}
+
+	.matrix-sidebar-toggle:checked ~ .matrix-sidebar-content {
+		display: block;
+	}
+
+	#content {
+		padding: 1rem;
+	}
+
+	#content::before {
+		margin: -1rem -1rem 1rem;
+	}
+
+	.matrix-page-tools {
+		gap: 0.3rem;
+	}
+
+	.matrix-toolbar-portlet a {
+		padding: 0.25rem 0.4rem;
+		font-size: 0.65rem;
+	}
+
+	.matrix-dropdown-menu {
+		position: static;
+		margin-top: 0.35rem;
+		box-shadow: none;
+	}
+
+	.matrix-dropdown {
+		flex: 1 1 auto;
+	}
+
+	.matrix-dropdown > summary {
+		text-align: center;
+	}
+
+	/* Les tableaux de contenu et de pages spéciales peuvent être plus larges
+	   que l'écran. On les fait défiler dans leur propre bloc plutôt que de
+	   provoquer un débordement horizontal de toute la page. */
+	#content table.wikitable,
+	#content .mw-parser-output table {
+		display: block;
+		width: 100%;
+		max-width: 100%;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	/* Les tableaux de formulaire (téléversement, etc.) passent en mode
+	   empilé : libellé au-dessus du champ, plutôt qu'un tableau à deux
+	   colonnes qui devient trop étroit sur mobile. */
+	#content form,
+	#content fieldset {
+		max-width: 100%;
+		min-width: 0;
+		box-sizing: border-box;
+	}
+
+	#content .mw-htmlform-submit-buttons {
+		width: 100%;
+		max-width: 100%;
+		margin-left: 0;
+		margin-right: 0;
+		padding-left: 0;
+		padding-right: 0;
+		box-sizing: border-box;
+	}
+
+	#content table[id^='mw-htmlform-'],
+	#content table.mw-htmlform {
+		display: block;
+		width: 100%;
+		max-width: 100%;
+		overflow-x: auto;
+	}
+
+	#content table[id^='mw-htmlform-'] tbody,
+	#content table[id^='mw-htmlform-'] tr,
+	#content table[id^='mw-htmlform-'] td,
+	#content table.mw-htmlform tbody,
+	#content table.mw-htmlform tr,
+	#content table.mw-htmlform td {
+		display: block;
+		width: 100%;
+		box-sizing: border-box;
+	}
+
+	#content table[id^='mw-htmlform-'] .mw-label,
+	#content table[id^='mw-htmlform-'] .mw-label label,
+	#content .mw-htmlform .mw-label,
+	#content .mw-htmlform .mw-label label {
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
+
+	#content table[id^='mw-htmlform-'] .mw-input,
+	#content .mw-htmlform .mw-input {
+		min-width: 0;
+	}
+
+	#content table[id^='mw-htmlform-'] .mw-label,
+	#content .mw-htmlform .mw-label {
+		margin-bottom: 0.15rem;
+	}
+
+	#content table[id^='mw-htmlform-'] .mw-input,
+	#content .mw-htmlform .mw-input {
+		margin-bottom: 0.55rem;
+	}
+}
+
+@media (max-width: 600px) {
+	#mw-wrapper {
+		width: 100%;
+		padding: 0;
+		gap: 0;
+	}
+
+	#mw-header {
+		border-top: 0;
+		border-right: 0;
+		border-left: 0;
+	}
+
+	#content,
+	#mw-navigation,
+	#footer {
+		border-right: 0;
+		border-left: 0;
+	}
+
+	.matrix-logo-text {
+		font-size: 1.1rem;
+	}
+
+	.matrix-logo-img {
+		width: 38px;
+		height: 38px;
+	}
+
+	#content {
+		padding: 0.9rem 0.8rem 1.5rem;
+	}
+
+	#content::before {
+		margin: -0.9rem -0.8rem 1rem;
+	}
+
+	.matrix-page-tools {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.matrix-toolbar-portlet ul {
+		flex-wrap: wrap;
+	}
+
+	.matrix-footer-inner {
+		flex-direction: column;
+	}
+}

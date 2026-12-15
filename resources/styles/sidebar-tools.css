@@ -1,0 +1,226 @@
+/* --------------------------------------------------------------------------
+   Barre latérale
+   -------------------------------------------------------------------------- */
+
+#mw-navigation {
+	grid-area: sidebar;
+	position: sticky;
+	top: calc(var(--mx-header-h) + 1.2rem);
+	align-self: start;
+	max-height: calc(100vh - var(--mx-header-h) - 2rem);
+	overflow: auto;
+	padding: 1rem;
+	border: 1px solid var(--mx-green-line);
+	background: linear-gradient(180deg, rgba(0, 18, 7, 0.82), rgba(0, 8, 3, 0.72));
+	box-shadow:
+		inset 0 0 40px rgba(0, 255, 65, 0.03),
+		0 0 22px rgba(0, 0, 0, 0.45);
+	backdrop-filter: blur(10px);
+}
+
+.matrix-sidebar-toggle {
+	display: none;
+}
+
+.matrix-sidebar-label {
+	display: none;
+}
+
+.matrix-status {
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+	margin-bottom: 1rem;
+	padding: 0.45rem 0.55rem;
+	border: 1px solid var(--mx-green-line);
+	background: rgba(0, 255, 65, 0.04);
+	color: var(--mx-green);
+	font-size: 0.66rem;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+.matrix-status-dot {
+	flex: none;
+	width: 0.55rem;
+	height: 0.55rem;
+	border-radius: 50%;
+	background: var(--mx-green);
+	box-shadow: 0 0 8px var(--mx-green);
+	animation: mx-pulse 2s infinite;
+}
+
+.matrix-status-meta {
+	margin-left: auto;
+	color: var(--mx-text-dim);
+}
+
+.matrix-sidebar-portlet {
+	margin-bottom: 1.15rem;
+}
+
+.matrix-sidebar-portlet h3 {
+	margin: 0 0 0.45rem;
+	padding-bottom: 0.35rem;
+	border-bottom: 1px solid var(--mx-green-line);
+	color: var(--mx-green);
+	font-family: var(--mx-display);
+	font-size: 0.66rem;
+	font-weight: 700;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	text-shadow: var(--mx-glow);
+}
+
+.matrix-sidebar-portlet h3::before {
+	content: '// ';
+	color: var(--mx-cyan);
+	opacity: 0.8;
+}
+
+.matrix-sidebar-portlet ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.matrix-sidebar-portlet li {
+	margin: 0.1rem 0;
+}
+
+.matrix-sidebar-portlet a {
+	display: block;
+	padding: 0.28rem 0.45rem;
+	border-left: 2px solid transparent;
+	color: var(--mx-text);
+	font-size: 0.88rem;
+	text-decoration: none;
+	transition: background 0.15s, color 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.matrix-sidebar-portlet a:hover,
+.matrix-sidebar-portlet a:focus {
+	border-left-color: #fff;
+	background: var(--mx-green);
+	color: #001b06;
+	box-shadow: var(--mx-glow);
+	text-decoration: none;
+	outline: none;
+}
+
+.matrix-sidebar-portlet .active > a,
+.matrix-sidebar-portlet .selected > a {
+	border-left-color: var(--mx-green);
+	background: var(--mx-green-soft);
+	color: var(--mx-green);
+}
+
+.matrix-sidebar-quote {
+	margin-top: 1.25rem;
+	padding-top: 0.75rem;
+	border-top: 1px dashed var(--mx-green-line);
+	color: var(--mx-text-dim);
+	font-size: 0.6rem;
+	letter-spacing: 0.18em;
+	text-align: center;
+	text-transform: uppercase;
+	opacity: 0.8;
+}
+
+/* --------------------------------------------------------------------------
+   Outils de page
+   -------------------------------------------------------------------------- */
+
+/* MediaWiki marque les portlets vides avec .emptyPortlet : inutile de les
+   afficher, surtout dans la barre d'outils des pages spéciales. Les règles
+   spécifiques passent devant les display:flex des portlets ci-dessous. */
+.emptyPortlet,
+.matrix-toolbar-portlet.emptyPortlet,
+.matrix-sidebar-portlet.emptyPortlet,
+.matrix-dropdown.emptyPortlet {
+	display: none;
+}
+
+.matrix-page-tools {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	margin: 0 0 1rem;
+}
+
+/* Pages spéciales sans onglet : pas de barre vide. :has() est supporté par
+   les navigateurs ciblés (Chrome 105+, Safari 15.4+, Firefox 121+). */
+#page-tools:not(:has(.matrix-toolbar-portlet:not(.emptyPortlet))) {
+	display: none;
+}
+
+.matrix-toolbar-portlet {
+	display: flex;
+	align-items: center;
+}
+
+.matrix-toolbar-portlet h3 {
+	display: none;
+}
+
+.matrix-toolbar-portlet ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.matrix-toolbar-portlet li {
+	margin: 0;
+}
+
+.matrix-toolbar-portlet a {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.28rem 0.55rem;
+	border: 1px solid var(--mx-green-line);
+	background: rgba(0, 18, 7, 0.65);
+	color: var(--mx-green);
+	font-family: var(--mx-font);
+	font-size: 0.7rem;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	text-decoration: none;
+	transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+
+.matrix-toolbar-portlet a::before {
+	content: '[';
+	margin-right: 0.25rem;
+	color: var(--mx-text-dim);
+}
+
+.matrix-toolbar-portlet a::after {
+	content: ']';
+	margin-left: 0.25rem;
+	color: var(--mx-text-dim);
+}
+
+.matrix-toolbar-portlet a:hover,
+.matrix-toolbar-portlet a:focus {
+	background: var(--mx-green);
+	color: #001b06;
+	box-shadow: var(--mx-glow);
+	text-decoration: none;
+	outline: none;
+}
+
+.matrix-toolbar-portlet a:hover::before,
+.matrix-toolbar-portlet a:hover::after,
+.matrix-toolbar-portlet a:focus::before,
+.matrix-toolbar-portlet a:focus::after {
+	color: #001b06;
+}
+
+.matrix-toolbar-portlet .selected a,
+.matrix-toolbar-portlet .active a {
+	background: var(--mx-green);
+	color: #001b06;
+}
